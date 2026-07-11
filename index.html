@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transflow — Premium Language Translator</title>
+  <meta name="description" content="Translate text and documents seamlessly with multiple engines (MyMemory, LibreTranslate, Google Translate, DeepL) and advanced voice features.">
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body data-theme="light">
+  
+  <div class="app-body">
+
+    <!-- Main Content Workbench -->
+    <main class="main-workbench">
+      
+
+      <!-- TEXT TRANSLATION WORKBENCH -->
+      <div class="translation-workspace" id="text-translation-workspace">
+        
+        <!-- Source Panel -->
+        <div class="workspace-panel" id="source-panel">
+          <div class="panel-header">
+            <div class="lang-selector-container">
+              <div class="quick-langs" id="source-quick-langs">
+                <!-- Dyn options -->
+              </div>
+              <div class="custom-select" id="source-select">
+                <button class="select-trigger" id="source-select-trigger">
+                  <span id="source-select-label">English</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="select-dropdown" id="source-dropdown">
+                  <div class="dropdown-search">
+                    <input type="text" placeholder="Search languages..." id="source-lang-search">
+                  </div>
+                  <div class="dropdown-options" id="source-dropdown-options">
+                    <!-- Dyn options -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="panel-body">
+            <div class="text-area-wrapper">
+              <textarea class="workspace-textarea" id="source-textarea" placeholder="Type or paste text to translate..." maxlength="5000"></textarea>
+              <div class="skeleton-loader" id="source-voice-loader">
+                <div class="recording-wave active">
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                  <div class="wave-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="panel-footer">
+            <div class="footer-actions-left">
+              <button class="action-icon-btn" id="btn-paste" title="Paste text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+
+              <button class="action-icon-btn" id="btn-speak-source" title="Listen source text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+            
+            <div class="footer-actions-right">
+              <span id="source-char-counter">0 / 5000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swap panel block -->
+        <div class="swap-panel-container">
+          <button class="btn-swap" id="btn-swap-languages" title="Swap languages">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3L21 7L17 11M3 17L7 21L3 25"/><path d="M21 7H9M3 17H15"/></svg>
+          </button>
+        </div>
+
+        <!-- Target Panel -->
+        <div class="workspace-panel" id="target-panel">
+          <div class="panel-header">
+            <div class="lang-selector-container">
+              <div class="quick-langs" id="target-quick-langs">
+                <!-- Dyn options -->
+              </div>
+              <div class="custom-select" id="target-select">
+                <button class="select-trigger" id="target-select-trigger">
+                  <span id="target-select-label">Spanish</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="select-dropdown" id="target-dropdown">
+                  <div class="dropdown-search">
+                    <input type="text" placeholder="Search languages..." id="target-lang-search">
+                  </div>
+                  <div class="dropdown-options" id="target-dropdown-options">
+                    <!-- Dyn options -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="panel-body">
+            <div class="text-area-wrapper">
+              <textarea class="workspace-textarea" id="target-textarea" placeholder="Translation will appear here..." readonly></textarea>
+              <div class="skeleton-loader" id="target-skeleton-loader">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="panel-footer">
+            <div class="footer-actions-left">
+              <button class="action-icon-btn" id="btn-copy" title="Copy translation">
+                <svg id="copy-icon-standard" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg id="copy-icon-check" style="display:none; color: var(--success-color);" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+
+              <button class="action-icon-btn" id="btn-speak-target" title="Listen translation">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+
+            </div>
+            
+            <div class="footer-actions-right">
+              <button class="btn btn-primary" id="btn-translate-manual" style="display:none; padding: 6px 16px;">Translate</button>
+              <span id="target-char-counter">0 chars</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Wrapper -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="app.js?v=7"></script>
+</body>
+</html>
